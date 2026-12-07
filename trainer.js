@@ -28,20 +28,24 @@ function setup(){
   active=null; cancelMic();
   root.innerHTML=`<h1 tabindex="-1" data-focus>Тренировка</h1>
    <p class="muted">Порядок Мнемоники Тамариза, сверху от 1 до 52.</p>
-   <form>
+   <form class="setup-form">
+    <div class="setup-fields">
     <fieldset><legend>Направление</legend>
-     ${Object.entries(titles).map(([v,t])=>`<label class="choice"><input type="radio" name="direction" value="${v}" ${direction===v?'checked':''}>${t}</label>`).join('')}
+     <div class="option-grid direction-options">${Object.entries(titles).map(([v,t])=>`<label class="choice"><input type="radio" name="direction" value="${v}" ${direction===v?'checked':''}><span>${t}</span></label>`).join('')}</div>
     </fieldset>
     <fieldset id="input-choice"><legend>Как отвечать</legend>
-     <label class="choice"><input type="radio" name="method" value="buttons" ${preferred==='buttons'?'checked':''}>Кнопками</label>
-     <label class="choice" data-voice><input type="radio" name="method" value="voice" ${preferred==='voice'?'checked':''}>Голосом</label>
-     <label class="choice"><input type="radio" name="method" value="text" ${preferred==='text'?'checked':''}>Текстом</label>
-     <p class="field-note" data-voice>Речь распознаёт браузер. Ему может понадобиться интернет; приложение не сохраняет аудио.</p>
+     <div class="option-grid method-options"><label class="choice"><input type="radio" name="method" value="buttons" ${preferred==='buttons'?'checked':''}><span>Кнопками</span></label>
+     <label class="choice" data-voice><input type="radio" name="method" value="voice" ${preferred==='voice'?'checked':''}><span>Голосом</span></label>
+     <label class="choice"><input type="radio" name="method" value="text" ${preferred==='text'?'checked':''}><span>Текстом</span></label></div>
+     <p class="field-note" data-voice-note hidden>Речь распознаёт браузер. Ему может понадобиться интернет; приложение не сохраняет аудио.</p>
     </fieldset>
-    <label for="round-size">Размер раунда</label>
-    <select id="round-size" name="size"><option value="10" ${size===10?'selected':''}>10 вопросов</option><option value="52" ${size===52?'selected':''}>Вся колода (52)</option></select>
+    <div class="round-field"><label for="round-size">Размер раунда</label>
+    <select id="round-size" name="size"><option value="10" ${size===10?'selected':''}>10 вопросов</option><option value="52" ${size===52?'selected':''}>Вся колода (52)</option></select></div>
+    </div>
+    <div class="setup-actions">
     <button class="primary" type="submit">Начать</button>
     <button id="open-notes" type="button">Заметки к картам</button>
+    </div>
    </form>`;
   root.querySelector('#open-notes').onclick=()=>notes.open();
   const form=root.querySelector('form');
@@ -49,6 +53,8 @@ function setup(){
     const available=voiceSupported&&form.elements.direction.value==='to-card';
     root.querySelectorAll('[data-voice]').forEach(node=>node.hidden=!available);
     if(!available&&form.elements.method.value==='voice')form.elements.method.value='buttons';
+    root.querySelector('.method-options').dataset.count=available?'3':'2';
+    root.querySelector('[data-voice-note]').hidden=!available||form.elements.method.value!=='voice';
   };
   methods(); form.addEventListener('change',methods);
   form.onsubmit=e=>{
