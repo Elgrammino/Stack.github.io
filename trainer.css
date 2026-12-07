@@ -62,12 +62,22 @@ html[data-theme=light] .button-question{--bg:#f0f3f6;--surface:#fff;--ink:#25303
 .button-question #key-error:empty{display:none}
 .button-question #key-error{font-size:14px;color:var(--card-red)}
 .memory-hint{border:1px solid var(--stroke);border-radius:12px;padding:8px 12px;background:var(--surface);color:var(--ink);font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto}
-.memory-editor{width:min(calc(100% - 24px),430px);max-height:calc(100dvh - 24px);margin:auto;padding:16px;border:1px solid var(--stroke);border-radius:14px;color:var(--ink);background:var(--bg);overflow:auto}
+.memory-editor{width:min(calc(100% - 24px),430px);max-height:calc(100dvh - 32px);margin:auto;padding:20px;border:1px solid var(--stroke);border-radius:16px;color:var(--ink);background:var(--bg);overflow:auto}
 .memory-editor::backdrop{background:rgba(0,0,0,.62)}
-.memory-editor-body,#anchor-field{display:grid;gap:8px}
+.memory-editor-body{display:grid;gap:12px}
+.memory-editor h2{font-size:30px;line-height:1.1}
+.memory-editor h2:focus-visible{outline:0}
+.memory-editor .muted{margin-top:-4px}
+.memory-field,#anchor-field{display:grid;gap:8px}
+.memory-field label,#anchor-field label{font-size:15px;font-weight:600}
+.memory-card-preview{display:grid;grid-template-columns:80px minmax(0,1fr);align-items:center;gap:16px;min-height:138px;padding:12px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:12px;background:var(--surface)}
+.memory-card-preview img{display:block;width:80px;height:114px;object-fit:contain;border-radius:4px}
+.memory-card-preview span{display:block;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.memory-card-preview strong{display:block;margin-top:4px;font:700 40px/1 DrukText,Commissioner,sans-serif;font-variant-numeric:tabular-nums}
+.memory-editor .field-note{font-size:13px;line-height:1.45}
 .memory-editor textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--stroke);border-radius:10px;padding:10px 12px;width:100%;resize:vertical}
 .memory-editor form button{width:100%}
-#memory-saved{min-height:1.45em}
+#memory-saved:empty{display:none}
 @media(max-width:340px){.choice{font-size:13px;padding:6px}.direction-options{gap:6px}}
 @media(prefers-reduced-motion:reduce){button,.choice{transition:none!important;transform:none!important}}
 @media(prefers-contrast:more){button,input,select,.choice,.result-box,.memory-editor{border-color:var(--ink)}}
