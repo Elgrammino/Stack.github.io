@@ -29,7 +29,13 @@ export function installNotes() {
       </div>
       <p class="field-note">Якорь можно задать для каждой третьей позиции. Заметки хранятся на этом устройстве и появляются как подсказки через минуту тренировки.</p>
       <p id="memory-saved" role="status" class="field-note"></p>
-      <form method="dialog"><button class="primary" type="submit">Готово</button></form>
+      <form method="dialog">
+        <div class="memory-navigation">
+          <button id="memory-prev" type="button">Предыдущая</button>
+          <button id="memory-next" type="button">Следующая</button>
+        </div>
+        <button class="primary" type="submit">Готово</button>
+      </form>
     </div>`;
   document.body.append(dialog);
   const select=dialog.querySelector('#memory-card'), note=dialog.querySelector('#memory-note'), anchor=dialog.querySelector('#memory-anchor');
@@ -37,9 +43,13 @@ export function installNotes() {
   const previewImage=dialog.querySelector('#memory-preview-image');
   const previewPosition=dialog.querySelector('#memory-preview-position');
   const previewCard=dialog.querySelector('#memory-preview-card');
+  const previous=dialog.querySelector('#memory-prev');
+  const next=dialog.querySelector('#memory-next');
   function loadFields(){
     const saved=notes[select.value];
     const position=STACK.indexOf(select.value)+1;
+    previous.disabled=position===1;
+    next.disabled=position===STACK.length;
     group.hidden=!isAnchor(position);
     previewImage.src=`./cards/${select.value}.webp`;
     previewPosition.textContent=`Позиция ${position}`;
@@ -58,6 +68,8 @@ export function installNotes() {
     }catch{status.textContent='Не удалось сохранить. Заметка доступна только до перезагрузки.'}
   }
   select.onchange=loadFields;
+  previous.onclick=()=>{select.value=STACK[STACK.indexOf(select.value)-1];loadFields()};
+  next.onclick=()=>{select.value=STACK[STACK.indexOf(select.value)+1];loadFields()};
   note.oninput=anchor.oninput=save;
   return {read:()=>notes, open(position){
     if(position)select.value=STACK[position-1];

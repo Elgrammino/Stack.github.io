@@ -102,7 +102,9 @@ html[data-theme=light] .button-question{--bg:#f0f3f6;--surface:#fff;--ink:#25303
 .memory-card-preview strong{display:block;margin-top:4px;font:700 40px/1 DrukText,Commissioner,sans-serif;font-variant-numeric:tabular-nums}
 .memory-editor .field-note{font-size:13px;line-height:1.45}
 .memory-editor textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--stroke);border-radius:10px;padding:10px 12px;width:100%;resize:vertical}
-.memory-editor form button{width:100%}
+.memory-editor form{display:grid;gap:8px}
+.memory-navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.memory-editor form button{width:100%;height:48px;min-width:0}
 #memory-saved:empty{display:none}
 @media(max-width:340px){.choice{font-size:13px;padding:6px}.direction-options{gap:6px}}
 @media(prefers-reduced-motion:reduce){button,.choice{transition:none!important;transform:none!important}}
