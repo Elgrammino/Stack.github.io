@@ -1,0 +1,70 @@
+const assert=require('node:assert/strict');
+const {chromium,devices}=require('playwright');
+const origin=process.env.STACK_TEST_URL||'http://127.0.0.1:8766/';
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
+ try {
+  const context=await browser.newContext({...devices['iPhone SE'],defaultBrowserType:'chromium',viewport:{width:320,height:568}});
+  const page=await context.newPage();
+  const errors=[];
+  page.on('pageerror', e=>errors.push(String(e)));
+  await page.addInitScript(()=>{
+    window.pickFirst=p=>{let count=0;Math.random=()=>++count===53-p?0:0.99999};
+  });
+  const click=name=>page.getByRole('button',{name,exact:true}).click();
+  await page.goto(origin);
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}))});
+  await page.getByRole('link',{name:'Тренировка',exact:true}).click();
+  await context.setOffline(true);
+  await page.reload();
+  await click('Заметки к картам');
+  assert.equal(await page.locator('#memory-card option').count(),52);
+  await page.locator('#memory-card').selectOption({value:'QC'});
+  assert.equal(await page.locator('#anchor-field').isHidden(),true);
+  await page.getByLabel('Ассоциация карты').fill('<em>Комната 5</em>');
+  await page.locator('#memory-card').selectOption({value:'6S'});
+  assert.equal(await page.getByLabel('Якорь позиции').inputValue(),'Пятнашка');
+  assert.equal(await page.getByLabel('Ассоциация карты').inputValue(),'ВАЗ-2106');
+  await click('Готово');
+  await page.reload();
+  await click('Заметки к картам');
+  await page.locator('#memory-card').selectOption({value:'QC'});
+  assert.equal(await page.getByLabel('Ассоциация карты').inputValue(),'<em>Комната 5</em>');
+  await click('Готово');
+  await page.clock.install();
+  await page.evaluate(()=>window.pickFirst(13));
+  await click('Начать');
+  assert.equal(await page.locator('.prompt strong').textContent(),'13');
+  await page.clock.fastForward(18_000);
+  assert.equal(await page.locator('#memory-hint').isHidden(),true);
+  await page.evaluate(()=>{
+    Object.defineProperty(document,'hidden',{value:true,configurable:true});
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await page.clock.fastForward(67_000);
+  assert.equal(await page.locator('#memory-hint').isHidden(),true);
+  await page.evaluate(()=>{
+    delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await page.clock.fastForward(38_000);
+  assert.equal(await page.locator('#memory-hint').isHidden(),true);
+  await page.clock.fastForward(5_000);
+  assert.equal(await page.locator('#memory-hint').textContent(),'Якорь: Пятнашка −2');
+  await page.locator('[data-suit=C]').click();await click('Q');await click('Проверить');
+  assert.match(await page.locator('.result-box').innerText(),/С подсказкой · без замера/);
+  await click('Заметка к этой карте');
+  assert.equal(await page.locator('#memory-card').inputValue(),'QC');
+  await click('Готово');
+  await page.reload();
+  await page.getByLabel('Карта → число').check();
+  await page.evaluate(()=>window.pickFirst(13));
+  await click('Начать');
+  await page.clock.fastForward(59_000);
+  assert.equal(await page.locator('#memory-hint').isHidden(),true);
+  await page.clock.fastForward(2_000);
+  assert.equal(await page.locator('#memory-hint').textContent(),'Подсказка: <em>Комната 5</em>');
+  assert.equal(await page.locator('#memory-hint em').count(),0);
+  assert.deepEqual(errors,[]);
+  console.log('PASS: offline notes for 52 cards, anchors only every third, save/reload, 60s visible-time hints in both directions, no HTML injection, assisted answers labeled.');
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

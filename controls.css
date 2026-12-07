@@ -1,0 +1,27 @@
+.suit{height:44px;border:1px solid var(--control-border);border-radius:10px;background:var(--surface);color:var(--ink);font-size:28px;box-shadow:0 1px 0 var(--surface-highlight) inset}
+.suit.red{color:#ff737b}
+.suit[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);box-shadow:var(--control-shadow)}
+.rank{height:44px;border:1px solid var(--control-border);border-radius:10px;background:var(--surface);color:var(--ink);font-size:19px;font-variant-numeric:tabular-nums;box-shadow:0 1px 0 var(--surface-highlight) inset}
+.rank[data-selected]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.rank:active,.suit:active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.suit.red,.suit.red[aria-pressed="true"]{color:var(--card-red)}
+.suit[aria-pressed="true"]{background:var(--surface);border-color:var(--accent);color:var(--ink);box-shadow:0 0 0 1px var(--accent) inset}
+.suit.red[aria-pressed="true"]{color:#ff737b}
+html[data-theme=light] .suit.red[aria-pressed="true"]{color:var(--card-red)}
+.rank[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);box-shadow:var(--control-shadow)}
+.keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,48px);gap:7px;margin-top:4px}
+.key{border:1px solid var(--control-border);border-radius:10px;background:var(--surface);color:var(--ink);font:23px Commissioner,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 1px 0 var(--surface-highlight) inset;transition:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.key[data-key="clear"]{font-size:14px;color:var(--muted)}
+.key[data-key="delete"]{font-size:26px}
+.key:active{background:var(--accent);color:var(--bg);transform:none}
+.suit,.rank{transition:none}
+.suit:active,.rank:active{transform:none}
+.card-choices{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:8px}
+.card-choices .rank{grid-column:span 5}
+.card-choices .last-rank,.card-choices .suit{grid-column:span 4}
+.card-choices .rank,.card-choices .suit{width:100%;min-width:0;height:48px}
+.card-choices .suit{font-size:25px}
+.card-choices{height:clamp(240px,37dvh,340px);grid-template-rows:repeat(4,minmax(0,1fr))}
+.card-choices .rank,.card-choices .suit{height:100%;font-size:clamp(21px,5vw,26px)}
+.card-choices .suit{font-size:clamp(27px,7vw,34px)}
+@media(max-width:360px),(max-height:640px){.keypad{grid-template-rows:repeat(4,44px);gap:5px}}
