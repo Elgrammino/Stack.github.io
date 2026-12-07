@@ -79,15 +79,15 @@ function next(){
   else question(active);
 }
 function base(topic){
-  return `<p class="muted">${practice?'Повтор ошибок · ':''}${index+1} из ${round.length} · ${titles[direction]}</p>
+  return `<p class="muted progress-meta">${practice?'Повтор ошибок · ':''}${index+1} из ${round.length} · ${titles[direction]}</p>
     <h1 data-focus tabindex="-1">${topic}</h1>`;
 }
 function waitForVoice(turn){
-  root.innerHTML=base('Готов назвать карту?')+`<div class="controls">
+  root.innerHTML=`<div class="voice-ready">`+base('Готов назвать карту?')+`<p class="muted voice-explainer">Позиция появится после включения микрофона</p><div class="controls">
     <button type="button" class="primary" id="listen">Открыть вопрос и ответить голосом</button>
     <button type="button" id="manual">Ответить текстом</button>
     <button type="button" id="voice-off">Дальше только текстом</button>
-    <p class="muted" id="status" role="status"></p></div>`;
+    <p class="muted" id="status" role="status"></p></div></div>`;
   root.querySelector('#listen').onclick=()=>listen(turn);
   root.querySelector('#manual').onclick=()=>{cancelMic();question(turn)};
   root.querySelector('#voice-off').onclick=()=>{preferred='text';cancelMic();question(turn)};
@@ -101,7 +101,7 @@ function buttonQuestion(turn){
     `<div class="prompt">${isCard?`<strong>${turn.position}</strong>`:
         `<img alt="${name(card)}" src="./cards/${card}.webp" width="701" height="1000"><b>${label(card)}</b>`}</div>
       ${hintSlot}
-      <output id="button-answer" aria-label="${isCard?'Выбранная карта':'Выбранная позиция'}" aria-live="polite">—</output>
+      <div class="answer-preview"><span>Твой ответ</span><output id="button-answer" aria-label="${isCard?'Выбранная карта':'Выбранная позиция'}" aria-live="polite">—</output></div>
       ${isCard?cardChoices(suit,selected):positionKeys()+'<p class="error" id="key-error" role="alert"></p>'}
       <div class="pair"><button class="primary" type="button" id="button-check" disabled>Проверить</button><button type="button" id="skip">Не помню</button></div>
     </div>`;
@@ -144,7 +144,7 @@ function buttonQuestion(turn){
 function question(turn, listening=false, note=''){
   if(active!==turn)return;
   const isCard=direction==='to-card', card=STACK[turn.position-1];
-  root.innerHTML=base(isCard?'Назови карту':'Введи позицию')+
+  root.innerHTML=`<div class="text-question ${isCard?'number-prompt':'card-prompt'}">`+base(isCard?'Назови карту':'Введи позицию')+
    `<div class="prompt">${isCard?`<strong>${turn.position}</strong>`:
     `<img alt="${name(card)}" src="./cards/${card}.webp" width="701" height="1000"><b>${label(card)}</b>`}</div>
     ${hintSlot}
@@ -154,7 +154,7 @@ function question(turn, listening=false, note=''){
      <input id="answer" ${isCard?'inputmode="text" maxlength="64" placeholder="Например: туз пик"':'inputmode="numeric" placeholder="1–52"'} autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hint">
      <p id="hint" class="error" role="alert"></p>
      <div class="pair"><button class="primary" type="submit">Проверить</button><button type="button" id="skip">Не помню</button></div>
-    </form>`;
+    </form></div>`;
   const form=root.querySelector('form'), input=root.querySelector('#answer'), msg=root.querySelector('#status');
   msg.textContent=note||(listening?'Слушаю…':'');
   if(!turn.seen){turn.seen=true;turn.started=performance.now()}
@@ -272,14 +272,15 @@ function submit(turn, answer, elapsed, method){
   attempts.push(result);
   const title=result.correct?'Верно':answer===null?'Пропущено':'Не совпало';
   const show=z=>typeof z==='number'?String(z):label(z);
-  root.innerHTML=`<p class="muted">${index+1} из ${round.length}</p>
+  const card=STACK[turn.position-1];
+  root.innerHTML=`<div class="answer-screen"><p class="muted progress-meta">${index+1} из ${round.length}</p>
    <h1 tabindex="-1" data-focus>${title}</h1>
-   <div class="result-box"><p><strong>${turn.position} ↔ ${label(STACK[turn.position-1])}</strong></p>
+   <div class="result-box answer-result"><img src="./cards/${card}.webp" alt="${name(card)}" width="701" height="1000"><div class="answer-result-copy"><p class="result-link"><strong>${turn.position} ↔ ${label(card)}</strong></p>
     ${!result.correct&&answer!==null?`<p>Твой ответ: ${show(answer)}</p>`:''}
     ${result.elapsedMs!==null?`<p class="muted">${sec(result.elapsedMs)} · ${method==='voice'?'до начала речи':method==='buttons'?'до подтверждения кнопками':'до отправки'}</p>`:''}
     ${result.hinted?'<p class="muted">С подсказкой · без замера</p>':''}
-   </div><button class="primary" id="next">${index+1===round.length?'Итоги':'Следующий вопрос'}</button>
-   <button id="edit-note">Заметка к этой карте</button>`;
+   </div></div><div class="answer-actions"><button class="primary" id="next">${index+1===round.length?'Итоги':'Следующий вопрос'}</button>
+   <button id="edit-note">Заметка к этой карте</button></div></div>`;
   root.querySelector('#edit-note').onclick=()=>notes.open(turn.position);
   root.querySelector('#next').onclick=()=>{index++;next()};
   heading();
@@ -293,15 +294,15 @@ function finish(){
     prior[id]=stats;
     try{localStorage.setItem(key,JSON.stringify(prior))}catch{}
   }
-  root.innerHTML=`<h1 tabindex="-1" data-focus>${practice?'Итоги повтора':'Итоги раунда'}</h1>
-   <div class="result-box"><h2>${stats.correct} из ${stats.total}</h2>
+  root.innerHTML=`<div class="summary-screen"><h1 tabindex="-1" data-focus>${practice?'Итоги повтора':'Итоги раунда'}</h1>
+   <div class="result-box summary-result"><h2>${stats.correct} из ${stats.total}</h2>
    <p>Точность: ${Math.round(stats.correct/stats.total*100)}%</p>
    ${stats.hinted?`<p>Без подсказки: ${stats.correct-stats.hintedCorrect} из ${stats.total}. С подсказкой: ${stats.hintedCorrect} из ${stats.hinted}.</p>`:''}
    ${previous!==null?`<p class="muted">Прошлый такой раунд: ${previous} из ${size}</p>`:''}
    ${['buttons','text','voice'].filter(m=>stats[m].count).map(m=>`<p>${m==='voice'?'До начала речи':m==='buttons'?'Кнопками':'До отправки текста'}: ${sec(stats[m].median)} <span class="muted">(медиана, n = ${stats[m].count})</span></p>`).join('')}
    ${!stats.buttons.count&&!stats.text.count&&!stats.voice.count?'<p class="muted">Нет правильных ответов с замером.</p>':''}</div>
-   ${stats.missed.length?`<button class="primary" id="repeat">Повторить ошибки и пропуски (${stats.missed.length})</button>`:''}
-   <button id="restart">Новый раунд</button>`;
+   <div class="summary-actions">${stats.missed.length?`<button class="primary" id="repeat">Повторить ошибки и пропуски (${stats.missed.length})</button>`:''}
+   <button id="restart">Новый раунд</button></div></div>`;
   root.querySelector('#repeat')?.addEventListener('click',()=>begin(makeRound(stats.missed.length,stats.missed),true));
   root.querySelector('#restart').onclick=setup;
   heading();
