@@ -15,10 +15,6 @@ export function installNotes() {
         <label for="memory-card">Карта и позиция</label>
         <select id="memory-card">${STACK.map((card,i)=>`<option value="${card}">${i+1} · ${label(card)}${isAnchor(i+1)?' · якорь':''}</option>`).join('')}</select>
       </div>
-      <div class="memory-navigation" role="group" aria-label="Переключение карт">
-        <button id="memory-prev" type="button">Предыдущая</button>
-        <button id="memory-next" type="button">Следующая</button>
-      </div>
       <div class="memory-card-preview" aria-live="polite">
         <img id="memory-preview-image" src="./cards/${STACK[0]}.webp" alt="" width="701" height="1000">
         <div><span id="memory-preview-position">Позиция 1</span><strong id="memory-preview-card">${label(STACK[0])}</strong></div>
@@ -34,6 +30,10 @@ export function installNotes() {
       <p class="field-note">Якорь можно задать для каждой третьей позиции. Заметки хранятся на этом устройстве и появляются как подсказки через минуту тренировки.</p>
       <p id="memory-saved" role="status" class="field-note"></p>
       <form method="dialog">
+        <div class="memory-navigation" role="group" aria-label="Переключение карт">
+          <button id="memory-prev" type="button">Предыдущая</button>
+          <button id="memory-next" type="button">Следующая</button>
+        </div>
         <button class="primary" type="submit">Готово</button>
       </form>
     </div>`;
