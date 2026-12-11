@@ -4,6 +4,7 @@ import {parseCard, parsePosition, makeRound, score, summarize} from './training-
 
 import {HINT_AFTER_MS,elapsedHint,hintFor} from './memory-hints.js';
 import {installNotes} from './notes-editor.js';
+import {watchForUpdates} from './pwa-update.js';
 
 const root=document.querySelector('#training');
 const notes=installNotes();
@@ -323,3 +324,4 @@ document.addEventListener('visibilitychange',()=>{
   }else resumeHint(active);
 });
 setup();
+watchForUpdates();
