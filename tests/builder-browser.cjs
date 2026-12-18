@@ -10,7 +10,7 @@ const origin=process.env.STACK_TEST_URL||'http://127.0.0.1:8766/';
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto(origin);
   await page.getByRole('link',{name:'Сборка колоды',exact:true}).click();
-  await page.getByRole('heading',{name:'Собрать мнемонику'}).waitFor();
+  await page.getByRole('heading',{name:'Сборка колоды'}).waitFor();
   const src=()=>page.locator('#builder-card').getAttribute('src');
   assert.match(await src(),/cards\/4C\.webp$/);
   assert.equal(await page.locator('#builder-count').textContent(),'1 из 52');

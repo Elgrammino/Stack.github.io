@@ -46,7 +46,7 @@ function setup(){
     </div>
     <div class="setup-actions">
     <button class="primary" type="submit">Начать</button>
-    <button id="open-builder" type="button">Собрать</button>
+    <button id="open-builder" type="button">Сборка колоды</button>
     <button id="open-notes" type="button">Заметки к картам</button>
     </div>
    </form>`;

@@ -7,13 +7,13 @@ const cardName=card=>`${ranks[card.slice(0,-1)]} ${SUITS[card.at(-1)][1]}`;
 export function openBuilder(root,onExit){
   let index=0,gesture=null,moving=false;
   root.innerHTML=`<div class="builder-screen">
-    <div class="builder-top"><h1 tabindex="-1" data-focus>Собрать мнемонику</h1><p class="muted">Клади карты лицом вверх одну на другую в этом порядке. Когда закончишь, переверни стопку — 4♣ окажется сверху.</p></div>
+    <div class="builder-top"><h1 tabindex="-1" data-focus>Сборка колоды</h1><p class="muted">Клади карты лицом вверх одну на другую в этом порядке. Когда закончишь, переверни стопку — 4♣ окажется сверху.</p></div>
     <div class="builder-progress"><span id="builder-count"></span><progress id="builder-progress" max="52" value="1"></progress></div>
     <div class="builder-stage" id="builder-stage" tabindex="0" role="group" aria-label="Карточка для сборки. Проведи влево к следующей карте, вправо к предыдущей">
       <img id="builder-card" draggable="false" width="701" height="1000" alt="">
     </div>
-    <div class="builder-bottom"><strong id="builder-name"></strong><p id="builder-hint" class="muted">Проведи карту влево, чтобы увидеть следующую.</p>
-      <div class="pair"><button id="builder-prev" type="button">← Предыдущая</button><button id="builder-next" class="primary" type="button">Следующая →</button></div>
+    <div class="builder-bottom"><strong id="builder-name"></strong><p id="builder-hint" class="muted">Проведи влево — следующая карта.</p>
+      <div class="pair"><button id="builder-prev" type="button" aria-label="Предыдущая карта">← Назад</button><button id="builder-next" class="primary" type="button">Следующая →</button></div>
       <button id="builder-exit" type="button">К тренировке</button>
     </div>
   </div>`;
@@ -35,7 +35,7 @@ export function openBuilder(root,onExit){
       card.src=`./cards/${STACK[index]}.webp`;
       card.alt=cardName(STACK[index]);
       title.textContent=cardName(STACK[index]);
-      hint.textContent=index===0?'Начни с этой карты. Проведи влево, чтобы увидеть следующую.':index===51?'Последняя карта. Проведи влево, чтобы завершить.':'Проведи влево — следующая, вправо — предыдущая.';
+      hint.textContent=index===0?'Эта карта идёт первой. Проведи влево.':index===51?'Последняя карта. Проведи влево — готово.':'Влево — следующая, вправо — предыдущая.';
       next.textContent='Следующая →';
     }
     prev.disabled=index===0;
