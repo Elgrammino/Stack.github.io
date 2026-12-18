@@ -5,6 +5,7 @@ import {parseCard, parsePosition, makeRound, score, summarize} from './training-
 import {HINT_AFTER_MS,elapsedHint,hintFor} from './memory-hints.js';
 import {installNotes} from './notes-editor.js';
 import {watchForUpdates} from './pwa-update.js';
+import {openBuilder} from './builder.js';
 
 const root=document.querySelector('#training');
 const notes=installNotes();
@@ -45,10 +46,12 @@ function setup(){
     </div>
     <div class="setup-actions">
     <button class="primary" type="submit">Начать</button>
+    <button id="open-builder" type="button">Собрать</button>
     <button id="open-notes" type="button">Заметки к картам</button>
     </div>
    </form>`;
   root.querySelector('#open-notes').onclick=()=>notes.open();
+  root.querySelector('#open-builder').onclick=()=>openBuilder(root,setup);
   const form=root.querySelector('form');
   const methods=()=>{
     const available=voiceSupported&&form.elements.direction.value==='to-card';
@@ -323,5 +326,5 @@ document.addEventListener('visibilitychange',()=>{
     else waitForVoice(active);
   }else resumeHint(active);
 });
-setup();
+if(location.hash==='#build')openBuilder(root,setup);else setup();
 watchForUpdates();

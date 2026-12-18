@@ -108,6 +108,26 @@ html[data-theme=light] .button-question{--bg:#f0f3f6;--surface:#fff;--ink:#25303
 #memory-saved:empty{display:none}
 .update-notice{position:fixed;z-index:20;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 32px),430px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border:1px solid var(--stroke);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 16px 40px rgba(0,0,0,.3);font:600 14px Commissioner,sans-serif}
 .update-notice button{flex:none;min-height:44px;padding:0 16px;border:0;background:var(--accent);color:var(--on)}
+.builder-screen{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;text-align:center}
+.builder-top{display:grid;gap:4px}
+.builder-top h1{font-size:clamp(30px,8vw,40px)}
+.builder-progress{display:grid;gap:6px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.builder-progress progress{width:100%;height:5px;border:0;border-radius:20px;overflow:hidden;accent-color:var(--accent)}
+.builder-progress progress::-webkit-progress-bar{background:var(--surface)}
+.builder-progress progress::-webkit-progress-value{background:var(--accent);border-radius:20px}
+.builder-stage{flex:1;min-height:160px;display:grid;place-items:center;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.builder-stage:active{cursor:grabbing}
+.builder-stage:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:12px}
+.builder-stage{position:relative}
+.builder-stage img{position:absolute;inset:0;margin:auto;display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.24))}
+main:has(.builder-screen){height:100dvh;min-height:0}
+#training:has(.builder-screen){min-height:0}
+.builder-top .muted{margin:0;font-size:14px;line-height:1.35}
+.builder-top h1{margin:0}
+.builder-bottom{display:grid;gap:8px;margin-top:auto}
+.builder-bottom strong{font:700 clamp(26px,8vw,36px)/1.05 DrukText,Commissioner,sans-serif}
+.builder-bottom .muted{min-height:2.9em}
+.builder-bottom .pair{margin-top:4px}
 @media(max-width:340px){.choice{font-size:13px;padding:6px}.direction-options{gap:6px}}
 @media(prefers-reduced-motion:reduce){button,.choice{transition:none!important;transform:none!important}}
 @media(prefers-contrast:more){button,input,select,.choice,.result-box,.memory-editor{border-color:var(--ink)}}
